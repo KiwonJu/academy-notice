@@ -28,6 +28,15 @@ const DATA = {
     solution: [],
   },
 
+  phys2intro: {
+    name: "고2물리입문",
+    notice: [],
+    progress: [],
+    homework: [],
+    test: [],
+    solution: [],
+  },
+
   em3: {
     name: "고3전자기",
     notice: [
@@ -39,8 +48,17 @@ const DATA = {
     solution: [],
   },
 
-  sci3: {
-    name: "고3통합과학",
+  sci3s: {
+    name: "고3통합과학S",
+    notice: [],
+    progress: [],
+    homework: [],
+    test: [],
+    solution: [],
+  },
+
+  sci3j: {
+    name: "고3통합과학J",
     notice: [],
     progress: [],
     homework: [],
