@@ -20,12 +20,21 @@ function linkify(s) {
 
 function render() {
   const [hashClass, hashMenu] = location.hash.slice(1).split("/");
-  const cls = classIds.includes(hashClass) ? hashClass : classIds[0];
+  const isHome = !classIds.includes(hashClass);
+  const cls = isHome ? null : hashClass;
   const menu = MENUS.some(m => m.id === hashMenu) ? hashMenu : MENUS[0].id;
 
   document.getElementById("classTabs").innerHTML = classIds
     .map(id => `<a href="#${id}/${menu}" class="${id === cls ? "active" : ""}">${escapeHtml(DATA[id].name)}</a>`)
     .join("");
+
+  // 첫 페이지: 반을 고르지 않았을 때
+  document.getElementById("home").hidden = !isHome;
+  document.getElementById("board").hidden = isHome;
+  if (isHome) {
+    document.title = "주기원T의 학원 알림";
+    return;
+  }
 
   document.getElementById("menu").innerHTML = MENUS
     .map(m => `<a href="#${cls}/${m.id}" class="${m.id === menu ? "active" : ""}">${m.name}</a>`)

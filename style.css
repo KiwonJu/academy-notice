@@ -28,7 +28,20 @@ body {
   padding: 0 24px;
   height: 60px;
 }
-.brand { font-weight: 700; font-size: 18px; white-space: nowrap; }
+.brand { font-weight: 700; font-size: 18px; white-space: nowrap; color: #fff; text-decoration: none; }
+
+/* 첫 페이지 */
+.home {
+  max-width: 1100px;
+  min-height: 60vh;
+  margin: 24px auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px 28px;
+}
+@media (max-width: 1132px) { .home { margin: 24px 16px; } }
+[hidden] { display: none !important; }
 .classes { display: flex; gap: 4px; height: 100%; }
 .classes a {
   color: rgba(255,255,255,.8);
