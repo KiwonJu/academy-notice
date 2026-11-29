@@ -107,6 +107,26 @@ body {
 .post .body a { color: var(--teal); }
 .empty { color: var(--muted); padding: 24px 0; }
 
+/* 펼치는 목록 (진도) */
+.fold { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 8px; }
+.fold summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-weight: 500;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::before { content: "▸"; color: var(--teal); transition: transform .15s; }
+.fold[open] summary::before { transform: rotate(90deg); }
+.fold summary:hover { background: var(--teal-light); }
+.fold[open] summary { color: var(--teal-dark); border-bottom: 1px solid var(--line); }
+.fold summary .date { margin-left: auto; font-weight: 400; font-size: 13px; color: var(--muted); }
+.fold .body { padding: 12px 16px 16px 40px; white-space: pre-line; margin: 0; }
+.fold .body a { color: var(--teal); }
+
 .footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; }
 
 /* 모바일 */

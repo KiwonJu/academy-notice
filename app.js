@@ -44,7 +44,21 @@ function render() {
   document.getElementById("pageTitle").textContent = `${DATA[cls].name} · ${menuName}`;
   document.title = `${DATA[cls].name} ${menuName} | 학원 알림`;
 
-  const posts = (DATA[cls][menu] || []).slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  const list = DATA[cls][menu] || [];
+
+  // 진도: 적힌 순서대로, 제목을 누르면 펼쳐지는 목록
+  if (menu === "progress") {
+    document.getElementById("posts").innerHTML = list.length
+      ? list.map(p => `
+          <details class="fold">
+            <summary>${escapeHtml(p.title)}${p.date ? `<span class="date">${escapeHtml(p.date)}</span>` : ""}</summary>
+            <div class="body">${linkify(p.body || "")}</div>
+          </details>`).join("")
+      : `<p class="empty">아직 등록된 내용이 없습니다.</p>`;
+    return;
+  }
+
+  const posts = list.slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
   document.getElementById("posts").innerHTML = posts.length
     ? posts.map(p => `
         <article class="post">
