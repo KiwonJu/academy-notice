@@ -91,6 +91,7 @@ function setDrawer(open) {
 }
 menuBtn.addEventListener("click", () => setDrawer(!drawer.classList.contains("open")));
 document.getElementById("drawerBackdrop").addEventListener("click", () => setDrawer(false));
+document.getElementById("drawerClose").addEventListener("click", () => setDrawer(false));
 document.addEventListener("keydown", e => { if (e.key === "Escape") setDrawer(false); });
 // 세부 메뉴를 누르면 닫힘 (반 이름을 누르면 열린 채로 세부 메뉴가 펼쳐짐)
 document.getElementById("drawerNav").addEventListener("click", e => {

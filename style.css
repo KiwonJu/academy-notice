@@ -162,7 +162,18 @@ body {
 }
 body.drawer-open { overflow: hidden; }
 body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
-.drawer-head { background: var(--navy); color: #fff; font-weight: 700; padding: 16px 20px; }
+.drawer-head {
+  background: var(--navy); color: #fff; font-weight: 700;
+  padding: 8px 8px 8px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.drawer-close {
+  width: 40px; height: 40px;
+  background: none; border: 0; border-radius: 6px;
+  color: #fff; font-size: 20px; line-height: 1;
+  cursor: pointer;
+}
+.drawer-close:hover { background: rgba(255,255,255,.15); }
 .drawer a { display: block; text-decoration: none; color: var(--text); }
 .d-class { padding: 14px 20px; font-weight: 500; border-bottom: 1px solid var(--line); }
 .d-class.active { color: var(--navy); background: var(--accent-light); font-weight: 700; }
