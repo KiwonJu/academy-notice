@@ -28,6 +28,17 @@ function render() {
     .map(id => `<a href="#${id}/${menu}" class="${id === cls ? "active" : ""}">${escapeHtml(DATA[id].name)}</a>`)
     .join("");
 
+  // 모바일 왼쪽 메뉴: 반 목록 + 지금 보는 반의 세부 메뉴
+  document.getElementById("drawerNav").innerHTML = classIds
+    .map(id => {
+      const on = id === cls;
+      const subs = on
+        ? MENUS.map(m => `<a class="d-sub ${m.id === menu ? "active" : ""}" href="#${id}/${m.id}">${m.name}</a>`).join("")
+        : "";
+      return `<a class="d-class ${on ? "active" : ""}" href="#${id}/${menu}">${escapeHtml(DATA[id].name)}</a>${subs}`;
+    })
+    .join("");
+
   // 첫 페이지: 반을 고르지 않았을 때
   document.getElementById("home").hidden = !isHome;
   document.getElementById("board").hidden = isHome;
@@ -68,6 +79,24 @@ function render() {
         </article>`).join("")
     : `<p class="empty">아직 등록된 내용이 없습니다.</p>`;
 }
+
+// 모바일 메뉴 열기/닫기
+const drawer = document.getElementById("drawer");
+const menuBtn = document.getElementById("menuBtn");
+function setDrawer(open) {
+  drawer.classList.toggle("open", open);
+  document.body.classList.toggle("drawer-open", open);
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+}
+menuBtn.addEventListener("click", () => setDrawer(!drawer.classList.contains("open")));
+document.getElementById("drawerBackdrop").addEventListener("click", () => setDrawer(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape") setDrawer(false); });
+// 세부 메뉴를 누르면 닫힘 (반 이름을 누르면 열린 채로 세부 메뉴가 펼쳐짐)
+document.getElementById("drawerNav").addEventListener("click", e => {
+  if (e.target.closest(".d-sub")) setDrawer(false);
+});
+document.querySelector(".brand").addEventListener("click", () => setDrawer(false));
 
 window.addEventListener("hashchange", render);
 render();

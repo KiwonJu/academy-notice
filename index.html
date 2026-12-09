@@ -11,12 +11,24 @@
 <body>
   <header class="topbar">
     <div class="brandbar">
-      <div class="inner"><a class="brand" href="#">주기원T의 학원 알림</a></div>
+      <div class="inner">
+        <button class="hamburger" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
+          <span></span><span></span><span></span>
+        </button>
+        <a class="brand" href="#">주기원T의 학원 알림</a>
+      </div>
     </div>
     <div class="navbar">
       <div class="inner"><nav class="classes" id="classTabs"></nav></div>
     </div>
   </header>
+
+  <!-- 모바일: 세 줄 버튼을 누르면 왼쪽에서 나오는 메뉴 -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="메뉴">
+    <div class="drawer-head">메뉴</div>
+    <nav id="drawerNav"></nav>
+  </aside>
 
   <!-- 첫 페이지 (지금은 비어 있음. 내용은 아래 div 안에 넣으면 됩니다) -->
   <div class="home" id="home">

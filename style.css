@@ -126,18 +126,60 @@ body {
 .fold .body { padding: 12px 16px 16px 40px; white-space: pre-line; margin: 0; }
 .fold .body a { color: var(--accent); }
 
+/* 모바일 세 줄 버튼 + 왼쪽 메뉴 (PC에서는 숨김) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px; height: 40px;
+  padding: 8px;
+  margin-right: 8px;
+  background: none; border: 0; border-radius: 6px;
+  cursor: pointer;
+}
+.hamburger span { display: block; height: 3px; background: var(--navy); border-radius: 2px; }
+.hamburger:hover { background: var(--accent-light); }
+
+.drawer {
+  position: fixed; top: 0; bottom: 0; left: 0;
+  width: 270px; max-width: 82vw;
+  background: #fff;
+  overflow-y: auto;
+  z-index: 1001;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform .25s ease, visibility .25s;
+  box-shadow: 2px 0 16px rgba(0,0,0,.18);
+}
+.drawer.open { transform: none; visibility: visible; }
+.drawer-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.4);
+  z-index: 1000;
+  opacity: 0; visibility: hidden;
+  transition: opacity .25s, visibility .25s;
+}
+body.drawer-open { overflow: hidden; }
+body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
+.drawer-head { background: var(--navy); color: #fff; font-weight: 700; padding: 16px 20px; }
+.drawer a { display: block; text-decoration: none; color: var(--text); }
+.d-class { padding: 14px 20px; font-weight: 500; border-bottom: 1px solid var(--line); }
+.d-class.active { color: var(--navy); background: var(--accent-light); font-weight: 700; }
+.d-sub { padding: 11px 20px 11px 36px; font-size: 15px; border-bottom: 1px solid var(--line); }
+.d-sub::before { content: "· "; color: var(--muted); }
+.d-sub.active { color: var(--navy); font-weight: 700; }
+@media (min-width: 721px) { .drawer, .drawer-backdrop { display: none; } }
+
 .footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; }
 
 /* 모바일 */
 @media (max-width: 720px) {
   .brandbar { height: 56px; }
   .brand { font-size: 19px; }
-  .navbar { height: 46px; }
-  .classes { overflow-x: auto; width: 100%; }
-  .classes a { flex: 1 0 auto; padding: 10px 12px; white-space: nowrap; }
+  .hamburger { display: flex; }
+  .navbar, .sidebar { display: none; }
+  .brandbar { border-bottom: 4px solid var(--navy); }
   .layout { flex-direction: column; margin: 16px auto; }
-  .sidebar { width: 100%; display: flex; overflow-x: auto; }
-  .sidebar nav { display: flex; gap: 4px; }
-  .sidebar a { white-space: nowrap; }
   .content { padding: 20px 16px; }
 }
