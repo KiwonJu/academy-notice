@@ -2,7 +2,6 @@
 const MENUS = [
   { id: "notice",   name: "공지사항" },
   { id: "progress", name: "진도" },
-  { id: "homework", name: "과제" },
   { id: "test",     name: "테스트" },
   { id: "solution", name: "문제 풀이 노트" },
 ];
