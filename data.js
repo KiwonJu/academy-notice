@@ -73,24 +73,84 @@ const DATA = {
     notice: [
       { date: "2026-11-28", title: "보강 안내", body: "11/30(일) 오후 2시 보강이 있습니다." },
     ],
-    progress: [],
-    test: [],
+    progress: [
+      { title: "1주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "2주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "3주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "4주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "5주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "6주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "7주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "8주차", body: "[내용]\n1. \n\n[과제]\n" },
+    ],
+    test: [
+      { title: "1주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "2주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "3주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "4주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "5주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "6주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "7주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "8주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+    ],
     solution: [],
   },
 
   sci3s: {
     name: "고3통합과학S",
     notice: [],
-    progress: [],
-    test: [],
+    progress: [
+      { title: "1주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "2주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "3주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "4주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "5주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "6주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "7주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "8주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "9주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "10주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "11주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "12주차", body: "[내용]\n1. \n\n[과제]\n" },
+      { title: "13주차", body: "[내용]\n1. \n\n[과제]\n" },
+    ],
+    test: [
+      { title: "1주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "2주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "3주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "4주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "5주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "6주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "7주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "8주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "9주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "10주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "11주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "12주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "13주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+    ],
     solution: [],
   },
 
   sci3j: {
     name: "고3통합과학J",
     notice: [],
-    progress: [],
-    test: [],
+    progress: [],   // ← 고3통합과학S와 같은 내용 (파일 맨 아래에서 연결)
+    test: [
+      { title: "1주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "2주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "3주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "4주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "5주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "6주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "7주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "8주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "9주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "10주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "11주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "12주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+      { title: "13주차", body: "범위: \n\n평균 점수 : \n표준 편차 : \n최고득점 : " },
+    ],
     solution: [],
   },
 };
@@ -99,3 +159,7 @@ const DATA = {
 // 고2물리의 progress 만 고치면 고2물리입문에도 똑같이 보입니다.
 // (테스트는 반별 점수가 달라서 각 반의 test 에 따로 적습니다.)
 DATA.phys2intro.progress = DATA.phys2.progress;
+
+// 고3통합과학J는 고3통합과학S와 진도가 같습니다. (테스트는 반별로 따로)
+// 고3통합과학S의 progress 만 고치면 J에도 똑같이 보입니다.
+DATA.sci3j.progress = DATA.sci3s.progress;
