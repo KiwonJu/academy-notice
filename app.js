@@ -56,8 +56,8 @@ function render() {
 
   const list = DATA[cls][menu] || [];
 
-  // 진도: 적힌 순서대로, 제목을 누르면 펼쳐지는 목록
-  if (menu === "progress") {
+  // 진도·테스트: 적힌 순서대로, 제목을 누르면 펼쳐지는 목록
+  if (menu === "progress" || menu === "test") {
     document.getElementById("posts").innerHTML = list.length
       ? list.map(p => `
           <details class="fold">
@@ -97,6 +97,18 @@ document.getElementById("drawerNav").addEventListener("click", e => {
   if (e.target.closest(".d-sub")) setDrawer(false);
 });
 document.querySelector(".brand").addEventListener("click", () => setDrawer(false));
+
+// 세부 메뉴(공지사항·진도·테스트 등)는 뒤로가기 기록을 쌓지 않음:
+// 같은 반 안에서 메뉴를 바꾸면 현재 기록만 교체하고, 반(상단 탭)을 바꿀 때만 기록이 쌓입니다.
+function replaceNav(e) {
+  const a = e.target.closest("a[href^='#']");
+  if (!a || !(a.closest("#menu") || a.classList.contains("d-sub"))) return;
+  e.preventDefault();
+  history.replaceState(null, "", a.getAttribute("href"));
+  render();
+}
+document.getElementById("menu").addEventListener("click", replaceNav);
+document.getElementById("drawerNav").addEventListener("click", replaceNav);
 
 window.addEventListener("hashchange", render);
 render();
